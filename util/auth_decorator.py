@@ -10,7 +10,7 @@ from urllib.parse import quote
 def criar_sessao(request: Request, usuario: dict) -> None:
     if hasattr(request, 'session'):
         usuario_sessao = usuario.copy()
-        usuario_sessao.pop('senha', None)
+        usuario_sessao.pop("senha_hash", None)
         request.session['usuario'] = usuario_sessao
 
 
